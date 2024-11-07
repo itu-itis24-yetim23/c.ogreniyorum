@@ -1,5 +1,6 @@
-# :wave: The Basics of GitHub [MODIFIED BY MUHAMMED FARAN YETİM, 150230059]
+# :waVe: The Basics of GitHub [MODIFIED BY MUHAMMED FARAN YETİM, 150230059]
 
+# :wave: The Basics of Github (Modified by MUhammed Faran Yetim at 18.57 on October 25th)
 ## 🤓 Course overview and learning outcomes 
 
 The goal of this course is to give you a brief introduction to GitHub. We’ll also provide you with materials for further learning and a few ideas to get you started on our platform. 🚀
