@@ -6,9 +6,26 @@
         <title>My Web Page</title>
    <link rel = "stylesheet" type = "text/css" href = "14_11_2024.css" />        
     </head>
+     <body onload="document.body.style.backgroundColor = 'pink'"
+           onresize="document.body.style.backgroundColor='lightblue'"
+           
+           onkeydown="document.body.style.backgroundColor='white'"
+           onkeyup="document.body.style.backgroundColor='lightyellow'">
+            <script>
+            function functionName() {
+                alert ("Welcome!");
+            }
 
-    <body>
- 
+            function keydownFunction() {
+                document.getElementById("name").style.backgroundColor = "yellow";
+            }
+            
+            function keyupFunction() {
+                document.getElementById("name").style.backgroundColor = "lightblue";
+            }    
+            </script>
+
+            Enter your name: <input type="text" id="name" onkeydown="keydownFunction()" onkeyup="keyupFunction()">
         <p class="centered">
             <em>
             Muhammed Faran Yetim
@@ -41,7 +58,8 @@
             </ul>
         </ul>
 
-        <h1><strong>Bees</strong></h1>
+        <h1 onmouseover="style.color='orange'; style.backgroundColor='lightgreen'"
+        onmouseout="style.color='red' ; style.backgroundColor=''"><strong>Bees</strong></h1>
         <p><img src="bees.jpg"> </p>
         <p> <a href="https://en.wikipedia.org/wiki/Bee">Click here for more information</a></p>
         <table>
