@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Prediction Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .score-lives {
+            margin: 20px 0;
+        }
+        .letters {
+            display: flex;
+            justify-content: center;
+            margin: 20px;
+        }
+        .letter {
+            width: 70px;
+            height: 70px;
+            margin: 5px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000;
+        }
+        .hidden {
+        color: transparent;
+        text-shadow: 0 0 0 transparent;
+        }
+        .input-section {
+            margin: 20px 0;
+        }
+        .hearts {
+            display: inline-block;
+            margin: 0 5px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Word Prediction Game</h1>
+        <div class="score-lives">
+            <p>Score: <span id="score">0</span></p>
+            <p>Lives: <span id="lives">3</span></p>
+            <div id="hearts">
+                ❤️ ❤️ ❤️
+            </div>
+        </div>
+        <div class="letters">
+            <div class="letter hidden" id="letter-0">B</div>
+            <div class="letter hidden" id="letter-1">L</div>
+            <div class="letter hidden" id="letter-2">I</div>
+            <div class="letter hidden" id="letter-3">N</div>
+            <div class="letter hidden" id="letter-4">K</div>
+        </div>
+        <div class="input-section">
+            <input type="text" id="guess" placeholder="Enter a letter or word" maxlength="5">
+            <button onclick="submitGuess()">Submit</button>
+            <button onclick="resetGame()">Reset Game</button>
+        </div>
+    </div>
+
+    <script>
+        const word = "BLINK";
+        let score = 0;
+        let lives = 3;
+        let guessed = Array(word.length).fill(false);
+    
+        function submitGuess() {
+            const input = document.getElementById('guess').value.toUpperCase().trim();
+            document.getElementById('guess').value = "";
+    
+            if (!input) {
+                alert("You have to enter a letter or a word!");
+                return;
+            }
+    
+            if (input === word) {
+                alert("You Win! 🎉");
+                score += 100;
+                revealWord();
+                updateUI();
+                return;
+            } else if (input.length === 1) {
+                let found = false;
+                for (let i = 0; i < word.length; i++) {
+                    if (word[i] === input && !guessed[i]) {
+                        guessed[i] = true;
+                        document.getElementById(`letter-${i}`).classList.remove('hidden');
+                        score += 20;
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    loseLife();
+                }
+            } else {
+                loseLife(true);
+            }
+    
+            if (guessed.every(Boolean)) {
+                alert("You Win! 🎉");
+            }
+    
+            updateUI();
+        }
+
+        function revealWord() {
+            for (let i = 0; i < word.length; i++) {
+                const letterElement = document.getElementById(`letter-${i}`);
+                letterElement.classList.remove('hidden');
+            }
+        }
+
+        function loseLife(instant = false) {
+            if (instant) {
+                lives = 0;
+            } else {
+                lives -= 1;
+                score -= 10;
+                if (score < 0) score = 0;
+            }
+    
+            if (lives <= 0) {
+                alert("You lose! 😢");
+            }
+    
+            updateUI();
+        }
+    
+        function updateUI() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('lives').textContent = lives;
+            document.getElementById('hearts').innerHTML = "❤️ ".repeat(lives);
+        }
+    
+        function resetGame() {
+            score = 0;
+            lives = 3;
+            guessed.fill(false);
+            document.querySelectorAll('.letter').forEach(el => el.classList.add('hidden'));
+            updateUI();
+        }
+    </script>
+    
+</body>
+</html>
