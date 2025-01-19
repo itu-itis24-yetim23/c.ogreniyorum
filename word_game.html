@@ -43,14 +43,14 @@
                 border-radius: 10px;
             }
             .letter img {
-                width: 100%; /* Dynamically fit the container */
+                width: 100%;
                 height: 100%;
-                display: none; /* Hide all images initially */
+                display: none;
                 object-fit: cover;
             }
             .letter.revealed {
-                background-color: transparent; /* Remove background when revealed */
-                border: none; /* Remove border when revealed */
+                background-color: transparent;
+                border: none;
             }
             .hidden {
                 color: transparent;
@@ -248,7 +248,7 @@
                     el.classList.add('hidden');
                 });
                 document.querySelectorAll('.letter img').forEach(img => {
-                    img.style.display = 'none'; // Hide images on reset
+                    img.style.display = 'none';
                 });
                 document.getElementById('reset-btn').style.display = "none";
                 firstEntry = false;
