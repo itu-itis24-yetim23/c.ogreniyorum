@@ -1,162 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Word Prediction Game</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f8ff;
-            text-align: center;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            margin-top: 50px;
-        }
-        .score-lives {
-            margin: 20px 0;
-        }
-        .letters {
-            display: flex;
-            justify-content: center;
-            margin: 20px;
-        }
-        .letter {
-            width: 70px;
-            height: 70px;
-            margin: 5px;
-            background-color: #ddd;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #000;
-        }
-        .hidden {
-        color: transparent;
-        text-shadow: 0 0 0 transparent;
-        }
-        .input-section {
-            margin: 20px 0;
-        }
-        .hearts {
-            display: inline-block;
-            margin: 0 5px;
-        }
-        button {
-            padding: 10px 20px;
-            margin: 10px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Word Prediction Game</h1>
-        <div class="score-lives">
-            <p>Score: <span id="score">0</span></p>
-            <p>Lives: <span id="lives">3</span></p>
-            <div id="hearts">
-                ❤️ ❤️ ❤️
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Word Prediction Game</title>
+        <style>
+            @font-face {
+                font-family: 'AkiraExpanded';
+                src: url(./Akira\ Expanded\ Demo.otf) format(opentype);
+                font-weight: normal;
+                font-size: normal;
+            } 
+            body {
+                font-family: 'AkiraExpanded';
+                background-color: #858322;
+                text-align: center;
+                margin: 0;
+                padding: 0;
+                color: #FFFEC3;
+                letter-spacing: 1px;
+            }
+            .container {
+                margin-top: 50px;
+            }
+            .score-lives {
+                margin: 20px 0;
+            }
+            .letters {
+                display: flex;
+                justify-content: center;
+                margin: 20px;
+            }
+            .letter {
+                width: 70px;
+                height: 70px;
+                margin: 5px;
+                background-color: #C9D3D1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: none;
+                border-radius: 10px;
+            }
+            .letter img {
+                width: 100%; /* Dynamically fit the container */
+                height: 100%;
+                display: none; /* Hide all images initially */
+                object-fit: cover;
+            }
+            .letter.revealed {
+                background-color: transparent; /* Remove background when revealed */
+                border: none; /* Remove border when revealed */
+            }
+            .hidden {
+                color: transparent;
+                text-shadow: 0 0 0 transparent;
+            }
+            .input-section {
+                margin: 20px 0;
+                padding: 30px 30px;
+                border-radius: 10px;
+            }
+            .hearts {
+                display: inline-block;
+                margin: 0 5px;
+            }
+            button {
+                padding: 10px 20px;
+                margin: 10px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+            #reset-btn {
+                display: none;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                padding: 15px 30px;
+                font-size: 18px;
+                background-color: #C9D3D1;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                color: #333;
+                margin-top: 90px;
+                font-family: 'akiraexpanded'
+            }
+            #submitbtn {
+                border-radius: 10px;
+                border: none;
+                background-color: #C9D3D1;
+                font-family: 'akiraexpanded';
+            }
+            #guess {
+                font-family: 'akiraexpanded';
+                font-size: 12px;
+                text-align: center;
+                cursor: pointer;
+                border-radius: 10px;
+                border: none;
+                color: #858322;
+                background-color: #C9D3D1;
+            }
+            #guess::placeholder {
+                color: #858322;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Word Prediction Game</h1>
+            <div class="score-lives">
+                <p>Score: <span id="score">0</span></p>
+                <p>Lives: <span id="lives">3</span></p>
+                <div id="hearts">
+                    ❤️ ❤️ ❤️
+                </div>
+            </div>
+            <div class="letters">
+                <div class="letter hidden" id="letter-0">
+                    <img src="BEMİR.png">
+                </div>
+                <div class="letter hidden" id="letter-1">
+                    <img src="LEMİR.png">
+                </div>
+                <div class="letter hidden" id="letter-2">
+                    <img src="IEMİR.png">
+                </div>
+                <div class="letter hidden" id="letter-3">
+                    <img src="NEMİR.png">
+                </div>
+                <div class="letter hidden" id="letter-4">
+                    <img src="KEMİR.png">
+                </div>
+            </div>
+            <div class="input-section">
+                <input type="text" id="guess" placeholder="Enter a letter or word" maxlength="5">
+                <button id="submitbtn" onclick="submitGuess()">Submit</button>
+                <button id="reset-btn" onclick="resetGame()" style="display: none;">Reset Game</button>
             </div>
         </div>
-        <div class="letters">
-            <div class="letter hidden" id="letter-0">B</div>
-            <div class="letter hidden" id="letter-1">L</div>
-            <div class="letter hidden" id="letter-2">I</div>
-            <div class="letter hidden" id="letter-3">N</div>
-            <div class="letter hidden" id="letter-4">K</div>
-        </div>
-        <div class="input-section">
-            <input type="text" id="guess" placeholder="Enter a letter or word" maxlength="5">
-            <button onclick="submitGuess()">Submit</button>
-            <button onclick="resetGame()">Reset Game</button>
-        </div>
-    </div>
+    
+        <script>
+            const word = "BLINK";
+            let score = 0;
+            let lives = 3;
+            let guessed = Array(word.length).fill(false);
+            let firstEntry = false;
+            let triedLetters = new Set();
+    
+            function submitGuess() {
+    const input = document.getElementById('guess').value.toUpperCase().trim();
+    document.getElementById('guess').value = "";
 
-    <script>
-        const word = "BLINK";
-        let score = 0;
-        let lives = 3;
-        let guessed = Array(word.length).fill(false);
-    
-        function submitGuess() {
-            const input = document.getElementById('guess').value.toUpperCase().trim();
-            document.getElementById('guess').value = "";
-    
-            if (!input) {
-                alert("You have to enter a letter or a word!");
-                return;
-            }
-    
-            if (input === word) {
-                alert("You Win! 🎉");
-                score += 100;
-                revealWord();
-                updateUI();
-                return;
-            } else if (input.length === 1) {
-                let found = false;
-                for (let i = 0; i < word.length; i++) {
-                    if (word[i] === input && !guessed[i]) {
-                        guessed[i] = true;
-                        document.getElementById(`letter-${i}`).classList.remove('hidden');
-                        score += 20;
-                        found = true;
-                    }
-                }
-                if (!found) {
-                    loseLife();
-                }
-            } else {
-                loseLife(true);
-            }
-    
-            if (guessed.every(Boolean)) {
-                alert("You Win! 🎉");
-            }
-    
-            updateUI();
+    if (!(input.length === 1 || input.length === 5)) {
+        alert("Only single letters or 5-letter words are allowed!");
+        return;
+    }
+
+    if (!firstEntry) {
+        firstEntry = true;
+        showResetButton();
+    }
+
+    if (input.length === 1) {
+        if (triedLetters.has(input)) {
+            alert("You have already tried this one!");
+            return;
         }
+        triedLetters.add(input);
+    }
 
-        function revealWord() {
-            for (let i = 0; i < word.length; i++) {
+    if (input === word) {
+        alert("You Win! 🎉");
+        score = 100; 
+        revealWord();
+        updateUI();
+        return;
+    } else if (input.length === 1) {
+        let found = false;
+        for (let i = 0; i < word.length; i++) {
+            if (word[i] === input && !guessed[i]) {
+                guessed[i] = true;
                 const letterElement = document.getElementById(`letter-${i}`);
-                letterElement.classList.remove('hidden');
+                letterElement.classList.add('revealed');
+                const imgElement = letterElement.querySelector('img');
+                imgElement.style.display = 'block';
+                score = Math.min(score + 20, 100);
+                found = true;
             }
         }
+        if (!found) {
+            loseLife();
+        }
+    } else {
+        loseLife(true);
+    }
 
-        function loseLife(instant = false) {
-            if (instant) {
-                lives = 0;
-            } else {
-                lives -= 1;
-                if (score < 0) score = 0;
+    if (guessed.every(Boolean)) {
+        alert("You Win! 🎉");
+        score = 100;
+    }
+
+    updateUI();
+}
+
+    
+            function revealWord() {
+                for (let i = 0; i < word.length; i++) {
+                    const letterElement = document.getElementById(`letter-${i}`);
+                    const imgElement = letterElement.querySelector('img');
+                    letterElement.classList.add('revealed');
+                    imgElement.style.display = 'block';
+                }
             }
     
-            if (lives <= 0) {
-                alert("You lose! 😢");
+            function loseLife(instant = false) {
+                if (instant) {
+                    lives = 0;
+                } else {
+                    lives -= 1;
+                    if (score < 0) score = 0;
+                }
+    
+                if (lives <= 0) {
+                    alert("You lose! 😢");
+                }
+    
+                updateUI();
             }
     
-            updateUI();
-        }
+            function updateUI() {
+                document.getElementById('score').textContent = score;
+                document.getElementById('lives').textContent = lives;
+                document.getElementById('hearts').innerHTML = "❤️ ".repeat(lives);
+            }
     
-        function updateUI() {
-            document.getElementById('score').textContent = score;
-            document.getElementById('lives').textContent = lives;
-            document.getElementById('hearts').innerHTML = "❤️ ".repeat(lives);
-        }
+            function resetGame() {
+                score = 0;
+                lives = 3;
+                guessed.fill(false);
+                triedLetters.clear();
+                document.querySelectorAll('.letter').forEach(el => {
+                    el.classList.remove('revealed');
+                    el.classList.add('hidden');
+                });
+                document.querySelectorAll('.letter img').forEach(img => {
+                    img.style.display = 'none'; // Hide images on reset
+                });
+                document.getElementById('reset-btn').style.display = "none";
+                firstEntry = false;
+                updateUI();
+            }
     
-        function resetGame() {
-            score = 0;
-            lives = 3;
-            guessed.fill(false);
-            document.querySelectorAll('.letter').forEach(el => el.classList.add('hidden'));
-            updateUI();
-        }
-    </script>
-    
-</body>
+            function showResetButton() {
+                document.getElementById('reset-btn').style.display = "block";
+            }
+        </script>
+    </body>
 </html>
+
+
